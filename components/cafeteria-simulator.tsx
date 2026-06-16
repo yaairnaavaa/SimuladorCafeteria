@@ -346,12 +346,12 @@ export default function CafeteriaSimulator() {
             </div>
             <div>
               <h1 className="text-xl md:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-                Simulador React de Cafetería Universitaria
+                Simulador de Cafetería Universitaria
                 <span className="text-xs font-semibold px-2.5 py-0.5 bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20">
                   {numCashiers === 1 ? "M/M/1 Unipersonal" : `M/M/${numCashiers} Multiservidor`}
                 </span>
               </h1>
-              <p className="text-xs text-slate-400 mt-0.5">Simulación interactiva de eventos discretos en tiempo real</p>
+              <p className="text-xs text-slate-400 mt-0.5">Simulación interactiva de eventos discretos</p>
             </div>
           </div>
 
@@ -403,11 +403,10 @@ export default function CafeteriaSimulator() {
               <button
                 onClick={() => setIsRunning(true)}
                 disabled={isRunning}
-                className={`w-full font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 border shadow-lg ${
-                  isRunning
-                    ? "bg-slate-800 text-slate-500 border-slate-700/40 cursor-not-allowed"
-                    : "bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white border-transparent shadow-emerald-900/20"
-                }`}
+                className={`w-full font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 border shadow-lg ${isRunning
+                  ? "bg-slate-800 text-slate-500 border-slate-700/40 cursor-not-allowed"
+                  : "bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white border-transparent shadow-emerald-900/20"
+                  }`}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -431,11 +430,10 @@ export default function CafeteriaSimulator() {
               <button
                 onClick={() => setIsRunning(false)}
                 disabled={!isRunning}
-                className={`w-full font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 border ${
-                  !isRunning
-                    ? "bg-slate-800 text-slate-500 border-slate-700/40 cursor-not-allowed"
-                    : "bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-white border-transparent shadow-amber-900/20"
-                }`}
+                className={`w-full font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 border ${!isRunning
+                  ? "bg-slate-800 text-slate-500 border-slate-700/40 cursor-not-allowed"
+                  : "bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-white border-transparent shadow-amber-900/20"
+                  }`}
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -455,21 +453,6 @@ export default function CafeteriaSimulator() {
                 onClick={resetSimulation}
                 className="w-full bg-slate-900 hover:bg-slate-850 active:bg-slate-900 text-rose-400 font-semibold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 border border-rose-500/20 hover:border-rose-500/40"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-5 h-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15.07M11.3 15.3l1.2-1.2"
-                  />
-                </svg>
                 <span>Reiniciar</span>
               </button>
             </div>
@@ -489,9 +472,8 @@ export default function CafeteriaSimulator() {
                   value={numCashiers}
                   disabled={isRunning}
                   onChange={(e) => setNumCashiers(Number.parseInt(e.target.value))}
-                  className={`w-full h-1.5 rounded-lg appearance-none cursor-pointer accent-indigo-500 ${
-                    isRunning ? "bg-slate-900 opacity-40 cursor-not-allowed" : "bg-slate-800"
-                  }`}
+                  className={`w-full h-1.5 rounded-lg appearance-none cursor-pointer accent-indigo-500 ${isRunning ? "bg-slate-900 opacity-40 cursor-not-allowed" : "bg-slate-800"
+                    }`}
                 />
                 <span className="text-[10px] text-slate-500">Ajustable en pausa</span>
               </div>
@@ -556,16 +538,9 @@ export default function CafeteriaSimulator() {
           {/* ESCENARIO VISUAL (EL CANVAS) */}
           <div
             id="sim-container"
-            className={`bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 backdrop-blur-sm shadow-xl flex-grow flex flex-col justify-between relative overflow-hidden min-h-[420px] lg:min-h-[460px] transition-all duration-300 ${
-              highlightedId === "sim-container" ? "outline-double outline-4 outline-indigo-500 shadow-indigo-900/20" : ""
-            }`}
+            className={`bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 backdrop-blur-sm shadow-xl flex-grow flex flex-col justify-between relative overflow-hidden min-h-[420px] lg:min-h-[460px] transition-all duration-300 ${highlightedId === "sim-container" ? "outline-double outline-4 outline-indigo-500 shadow-indigo-900/20" : ""
+              }`}
           >
-            {/* Cabecera interna */}
-            <div className="absolute top-4 left-4 z-10 flex items-center gap-2 pointer-events-none">
-              <span className="px-2 py-1 bg-slate-950/80 text-slate-400 text-[10px] font-bold tracking-widest uppercase rounded-md border border-slate-800">
-                Lienzo del Sistema
-              </span>
-            </div>
 
             {/* Marcador del estado de Cajeros */}
             <div className="absolute top-4 right-4 z-10 pointer-events-none">
@@ -625,17 +600,15 @@ export default function CafeteriaSimulator() {
               {/* SERVIDORES EN PARALELO */}
               <div
                 id="cashiers-container"
-                className={`absolute left-[62%] w-1/5 top-0 bottom-0 flex flex-col justify-around py-6 px-2 border-r border-dashed border-slate-800/60 transition-all duration-300 ${
-                  highlightedId === "cashiers-container" ? "bg-indigo-500/10 rounded-lg" : ""
-                }`}
+                className={`absolute left-[62%] w-1/5 top-0 bottom-0 flex flex-col justify-around py-6 px-2 border-r border-dashed border-slate-800/60 transition-all duration-300 ${highlightedId === "cashiers-container" ? "bg-indigo-500/10 rounded-lg" : ""
+                  }`}
               >
                 {cashiers.map((cashier) => (
                   <div
                     key={cashier.id}
                     id={`cashier-station-${cashier.id}`}
-                    className={`w-full flex items-center justify-between bg-slate-950/80 p-2 rounded-xl border transition-all duration-300 h-[68px] ${
-                      cashier.status === "busy" ? "border-emerald-500/50 glowing-active" : "border-slate-850"
-                    }`}
+                    className={`w-full flex items-center justify-between bg-slate-950/80 p-2 rounded-xl border transition-all duration-300 h-[68px] ${cashier.status === "busy" ? "border-emerald-500/50 glowing-active" : "border-slate-850"
+                      }`}
                   >
                     <div className="flex items-center gap-1.5">
                       <div className="w-6 h-6 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-400">
@@ -644,9 +617,8 @@ export default function CafeteriaSimulator() {
                       <div>
                         <p className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Caja {cashier.id}</p>
                         <p
-                          className={`text-[8px] font-medium ${
-                            cashier.status === "busy" ? "text-emerald-400" : "text-amber-500"
-                          }`}
+                          className={`text-[8px] font-medium ${cashier.status === "busy" ? "text-emerald-400" : "text-amber-500"
+                            }`}
                         >
                           {cashier.status === "busy" ? cashier.currentClient?.shortName : "Libre"}
                         </p>
@@ -677,15 +649,14 @@ export default function CafeteriaSimulator() {
               {queue.map((client) => (
                 <div
                   key={client.id}
-                  className={`client-node absolute w-10 h-10 rounded-full bg-slate-900 border-2 flex flex-col items-center justify-center cursor-default z-20 shadow-lg ${
-                    client.exiting
-                      ? "border-rose-500 scale-50 opacity-0 transition-all duration-500"
-                      : client.x === 64
-                        ? "border-emerald-500 glowing-active scale-110"
-                        : client.x > 22
-                          ? "border-amber-500 glowing-idle"
-                          : "border-blue-500 glowing-client animate-arrival"
-                  }`}
+                  className={`client-node absolute w-10 h-10 rounded-full bg-slate-900 border-2 flex flex-col items-center justify-center cursor-default z-20 shadow-lg ${client.exiting
+                    ? "border-rose-500 scale-50 opacity-0 transition-all duration-500"
+                    : client.x === 64
+                      ? "border-emerald-500 glowing-active scale-110"
+                      : client.x > 22
+                        ? "border-amber-500 glowing-idle"
+                        : "border-blue-500 glowing-client animate-arrival"
+                    }`}
                   style={{
                     left: `${client.x}%`,
                     top: `${client.y}%`,
@@ -695,9 +666,8 @@ export default function CafeteriaSimulator() {
                 >
                   <span className="text-sm select-none">{client.emoji}</span>
                   <span
-                    className={`text-[8px] font-bold -mt-1 select-none ${
-                      client.x === 64 ? "text-emerald-400" : client.x > 22 ? "text-amber-500" : "text-blue-400"
-                    }`}
+                    className={`text-[8px] font-bold -mt-1 select-none ${client.x === 64 ? "text-emerald-400" : client.x > 22 ? "text-amber-500" : "text-blue-400"
+                      }`}
                   >
                     {client.shortName}
                   </span>
@@ -741,9 +711,6 @@ export default function CafeteriaSimulator() {
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Atendido
                 </span>
               </div>
-              <span className="text-[10px] text-indigo-400 italic">
-                Pasa el cursor por las tarjetas teóricas de abajo para iluminar los elementos del modelo.
-              </span>
             </div>
           </div>
         </div>
@@ -753,9 +720,8 @@ export default function CafeteriaSimulator() {
           {/* VARIABLES DE ESTADO */}
           <div
             id="panel-metrics"
-            className={`bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 backdrop-blur-sm shadow-xl flex flex-col gap-4 transition-all duration-300 ${
-              highlightedId === "panel-metrics" ? "outline-double outline-4 outline-indigo-500 shadow-indigo-900/20" : ""
-            }`}
+            className={`bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 backdrop-blur-sm shadow-xl flex flex-col gap-4 transition-all duration-300 ${highlightedId === "panel-metrics" ? "outline-double outline-4 outline-indigo-500 shadow-indigo-900/20" : ""
+              }`}
           >
             <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
               <svg
@@ -825,18 +791,14 @@ export default function CafeteriaSimulator() {
                 </span>
                 <span className="font-bold text-indigo-400 mono-font">U: {occupancy.toFixed(1)}%</span>
               </div>
-              <div className="w-full bg-slate-950 h-2 rounded-full overflow-hidden border border-slate-800">
-                <div className="bg-indigo-500 h-full transition-all duration-300" style={{ width: `${occupancy}%` }} />
-              </div>
             </div>
           </div>
 
           {/* BITÁCORA DE EVENTOS */}
           <div
             id="panel-log"
-            className={`bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 backdrop-blur-sm shadow-xl flex-grow flex flex-col gap-3 min-h-[250px] transition-all duration-300 ${
-              highlightedId === "panel-log" ? "outline-double outline-4 outline-indigo-500 shadow-indigo-900/20" : ""
-            }`}
+            className={`bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 backdrop-blur-sm shadow-xl flex-grow flex flex-col gap-3 min-h-[250px] transition-all duration-300 ${highlightedId === "panel-log" ? "outline-double outline-4 outline-indigo-500 shadow-indigo-900/20" : ""
+              }`}
           >
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
@@ -855,272 +817,201 @@ export default function CafeteriaSimulator() {
                     d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
                   />
                 </svg>
-                <h2 className="text-sm font-semibold tracking-wider uppercase text-slate-300">Bitácora de Eventos</h2>
+                <h2 className="text-sm font-semibold tracking-wider uppercase text-slate-300">Guía Metodológica de Simulación</h2>
               </div>
-              <button
-                onClick={() => setLogs([])}
-                className="text-[10px] hover:text-rose-400 text-slate-500 font-semibold uppercase tracking-wider transition-all"
-              >
-                Limpiar
-              </button>
             </div>
 
             <div className="flex-grow overflow-y-auto space-y-1.5 pr-1 text-xs max-h-[280px]">
-              {logs.length === 0 ? (
-                <div className="text-slate-500 italic text-center py-8">
-                  No hay eventos registrados en la simulación. Presiona &quot;Iniciar Simulación&quot;.
-                </div>
-              ) : (
-                logs.map((log) => (
-                  <div
-                    key={log.id}
-                    className={`py-1 px-2.5 rounded text-[11px] font-medium border flex items-center justify-between animate-arrival ${
-                      log.type === "llegada"
-                        ? "border-blue-500/10 bg-blue-500/5 text-blue-300"
-                        : log.type === "servicio"
-                          ? "border-indigo-500/10 bg-indigo-500/5 text-indigo-300"
-                          : log.type === "salida"
-                            ? "border-emerald-500/10 bg-emerald-500/5 text-emerald-300"
-                            : "border-slate-800 bg-slate-950/40 text-slate-300"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`text-[9px] font-bold uppercase tracking-wider ${
-                          log.type === "llegada"
-                            ? "text-blue-400"
-                            : log.type === "servicio"
-                              ? "text-indigo-400"
-                              : log.type === "salida"
-                                ? "text-emerald-400"
-                                : "text-slate-400"
-                        }`}
-                      >
-                        [{log.type}]
-                      </span>
-                      <span>{log.message}</span>
-                    </div>
-                    <span className="mono-font text-[10px] text-slate-500">{log.time}</span>
+              <div className="flex flex-col gap-4">
+                <div
+                  className="cursor-pointer bg-slate-900/40 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-300 flex gap-3"
+                >
+                  <div className="text-indigo-400 mt-1">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="w-5 h-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                      />
+                    </svg>
                   </div>
-                ))
-              )}
+                  <div>
+                    <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
+                      Sistema <span className="text-[10px] text-slate-500 font-mono">= Cafetería</span>
+                    </h4>
+                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                      El conjunto de componentes reales que colaboran de manera sinérgica. Aquí comprende las paredes de la
+                      cafetería, los cajeros laborando y los estudiantes demandando almuerzo.
+                    </p>
+                  </div>
+                </div>
+
+                {/* MODELO */}
+                <div className="cursor-pointer bg-slate-900/40 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-300 flex gap-3">
+                  <div className="text-indigo-400 mt-1">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="w-5 h-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
+                      Modelo <span className="text-[10px] text-slate-500 font-mono">= Código React</span>
+                    </h4>
+                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                      La abstracción lógica y matemática simplificada del sistema real, escrita mediante ecuaciones de
+                      probabilidad exponencial en el motor lógico de esta aplicación de React.
+                    </p>
+                  </div>
+                </div>
+
+                {/* ENTIDAD */}
+                <div
+                  className="cursor-pointer bg-slate-900/40 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-300 flex gap-3"
+                >
+                  <div className="text-indigo-400 mt-1">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="w-5 h-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
+                      Entidad <span className="text-[10px] text-slate-500 font-mono">= Estudiante</span>
+                    </h4>
+                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                      Objetos dinámicos que fluyen a través de la simulación. En la pantalla de visualización, son
+                      representados de forma individual como círculos con emojis de estudiantes universitarios.
+                    </p>
+                  </div>
+                </div>
+
+                {/* EVENTO */}
+                <div
+                  className="cursor-pointer bg-slate-900/40 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-300 flex gap-3"
+                >
+                  <div className="text-indigo-400 mt-1">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="w-5 h-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
+                      Evento <span className="text-[10px] text-slate-500 font-mono">= Llegada / Fin de Servicio</span>
+                    </h4>
+                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                      Sucesos instantáneos que cambian drásticamente las variables de estado. Los registramos de forma legible
+                      en la bitácora lateral y reubican la cola de atención automáticamente.
+                    </p>
+                  </div>
+                </div>
+
+                {/* RECURSO */}
+                <div
+                  className="cursor-pointer bg-slate-900/40 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-300 flex gap-3"
+                >
+                  <div className="text-indigo-400 mt-1">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="w-5 h-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M21 13a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
+                      Recurso <span className="text-[10px] text-slate-500 font-mono">= Cajero(s) (c)</span>
+                    </h4>
+                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                      Elementos estáticos que prestan servicio a las entidades. Los cajeros actúan como múltiples recursos
+                      idénticos en paralelo para dar servicio a la fila común.
+                    </p>
+                  </div>
+                </div>
+
+                {/* VARIABLE DE ESTADO */}
+                <div
+                  className="cursor-pointer bg-slate-900/40 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-300 flex gap-3"
+                >
+                  <div className="text-indigo-400 mt-1">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="w-5 h-5"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
+                      Var. de Estado <span className="text-[10px] text-slate-500 font-mono">= Métricas (Lq)</span>
+                    </h4>
+                    <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                      Valores numéricos que definen el estado en el instante exacto del reloj. En el simulador, reflejan el
+                      total de estudiantes en cola, la utilización U, y el promedio de espera Wq.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </main>
-
-      {/* GUÍA TEÓRICA / METODOLÓGICA CONEXIÓN CON EL CANVAS */}
-      <section className="max-w-7xl w-full mx-auto p-4 md:p-6 lg:p-8 border-t border-slate-900 bg-slate-950/40">
-        <div className="mb-6">
-          <h3 className="text-lg font-bold text-white">Guía Metodológica de Simulación</h3>
-          <p className="text-xs text-slate-400 mt-1">
-            Interacción teórico-práctica para comprender cómo se estructura el modelo computacional.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {/* SISTEMA */}
-          <div
-            onMouseEnter={() => setHighlightedId("sim-container")}
-            onMouseLeave={() => setHighlightedId(null)}
-            className="cursor-pointer bg-slate-900/40 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-300 flex gap-3"
-          >
-            <div className="text-indigo-400 mt-1">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-5 h-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                />
-              </svg>
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
-                Sistema <span className="text-[10px] text-slate-500 font-mono">= Cafetería</span>
-              </h4>
-              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                El conjunto de componentes reales que colaboran de manera sinérgica. Aquí comprende las paredes de la
-                cafetería, los cajeros laborando y los estudiantes demandando almuerzo.
-              </p>
-            </div>
-          </div>
-
-          {/* MODELO */}
-          <div className="cursor-pointer bg-slate-900/40 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-300 flex gap-3">
-            <div className="text-indigo-400 mt-1">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-5 h-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-              </svg>
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
-                Modelo <span className="text-[10px] text-slate-500 font-mono">= Código React</span>
-              </h4>
-              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                La abstracción lógica y matemática simplificada del sistema real, escrita mediante ecuaciones de
-                probabilidad exponencial en el motor lógico de esta aplicación de React.
-              </p>
-            </div>
-          </div>
-
-          {/* ENTIDAD */}
-          <div
-            onMouseEnter={() => setHighlightedId("simulation-board")}
-            onMouseLeave={() => setHighlightedId(null)}
-            className="cursor-pointer bg-slate-900/40 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-300 flex gap-3"
-          >
-            <div className="text-indigo-400 mt-1">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-5 h-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                />
-              </svg>
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
-                Entidad <span className="text-[10px] text-slate-500 font-mono">= Estudiante</span>
-              </h4>
-              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                Objetos dinámicos que fluyen a través de la simulación. En la pantalla de visualización, son
-                representados de forma individual como círculos con emojis de estudiantes universitarios.
-              </p>
-            </div>
-          </div>
-
-          {/* EVENTO */}
-          <div
-            onMouseEnter={() => setHighlightedId("panel-log")}
-            onMouseLeave={() => setHighlightedId(null)}
-            className="cursor-pointer bg-slate-900/40 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-300 flex gap-3"
-          >
-            <div className="text-indigo-400 mt-1">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-5 h-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
-                Evento <span className="text-[10px] text-slate-500 font-mono">= Llegada / Fin de Servicio</span>
-              </h4>
-              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                Sucesos instantáneos que cambian drásticamente las variables de estado. Los registramos de forma legible
-                en la bitácora lateral y reubican la cola de atención automáticamente.
-              </p>
-            </div>
-          </div>
-
-          {/* RECURSO */}
-          <div
-            onMouseEnter={() => setHighlightedId("cashiers-container")}
-            onMouseLeave={() => setHighlightedId(null)}
-            className="cursor-pointer bg-slate-900/40 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-300 flex gap-3"
-          >
-            <div className="text-indigo-400 mt-1">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-5 h-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M21 13a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
-                />
-              </svg>
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
-                Recurso <span className="text-[10px] text-slate-500 font-mono">= Cajero(s) (c)</span>
-              </h4>
-              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                Elementos estáticos que prestan servicio a las entidades. Los cajeros actúan como múltiples recursos
-                idénticos en paralelo para dar servicio a la fila común.
-              </p>
-            </div>
-          </div>
-
-          {/* VARIABLE DE ESTADO */}
-          <div
-            onMouseEnter={() => setHighlightedId("panel-metrics")}
-            onMouseLeave={() => setHighlightedId(null)}
-            className="cursor-pointer bg-slate-900/40 hover:bg-slate-900 border border-slate-800 hover:border-indigo-500/40 rounded-xl p-4 transition-all duration-300 flex gap-3"
-          >
-            <div className="text-indigo-400 mt-1">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-5 h-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
-                />
-              </svg>
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
-                Var. de Estado <span className="text-[10px] text-slate-500 font-mono">= Métricas (Lq)</span>
-              </h4>
-              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                Valores numéricos que definen el estado en el instante exacto del reloj. En el simulador, reflejan el
-                total de estudiantes en cola, la utilización U, y el promedio de espera Wq.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PIE DE PÁGINA */}
-      <footer className="bg-slate-950 border-t border-slate-900 py-6 text-center text-xs text-slate-500">
-        <p>© 2026 Simulador de Cafetería Universitaria. Desarrollado con fines educativos.</p>
-      </footer>
 
       {/* MODAL DE INTRODUCCIÓN / TOUR */}
       {showModal && (
@@ -1161,7 +1052,7 @@ export default function CafeteriaSimulator() {
                   />
                 </svg>
               </span>
-              <h3 className="text-base font-bold text-white">Guía Rápida de Uso - Versión React</h3>
+              <h3 className="text-base font-bold text-white">Guía Rápida de Uso</h3>
             </div>
             <div className="space-y-3.5 text-xs text-slate-300 leading-relaxed">
               <p>
@@ -1184,11 +1075,6 @@ export default function CafeteriaSimulator() {
                   <strong>Canvas</strong>.
                 </li>
               </ol>
-              <div className="bg-indigo-950/40 p-3 rounded-lg border border-indigo-500/20 text-[11px] text-indigo-300">
-                <strong>Consejo Académico:</strong> Compara la eficiencia de un cajero con un tiempo de servicio de 3s
-                (M/M/1) contra dos cajeros atendiendo en paralelo (M/M/2). Verás cómo el tiempo promedio de espera se
-                reduce gracias al servicio en paralelo.
-              </div>
             </div>
             <div className="mt-6 flex justify-end">
               <button
